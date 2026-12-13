@@ -70,7 +70,8 @@ export const getPublicFolio = asyncHandler(async (req, res) => {
   //    that is linked by 'user_id' and exclude the password.
   await folio.populate({
     path: 'user_id',
-    select: '-password' 
+    select:
+      'name email phone bio avatar resume education social skills projects experience testimonials',
   });
 
   // 3. Send the complete object back (folio + populated user data)

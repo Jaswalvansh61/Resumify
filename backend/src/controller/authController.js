@@ -34,9 +34,6 @@ const normalizeMultipartBody = (body) => {
 
 
 const registerUser = async (req, res) => {
-  console.log("REQ FILE:", req.file);
-  console.log("REQ BODY:", req.body);
-
   try {
     // 1. Extract all required fields from the request body
     const requestBody = normalizeMultipartBody(req.body);
@@ -66,8 +63,7 @@ const registerUser = async (req, res) => {
     }
     //4 Handle avatar upload if file is provided
     // console.log("File in Request:", req.file);
-    const avatarLocalPath=req.file?.path;
-    console.log("Avatar local Path " ,avatarLocalPath)
+    const avatarLocalPath = req.file?.path;
     // console.log("Avatar Local Path:", avatarLocalPath);
         let avatar=undefined;
         if(!avatarLocalPath){
@@ -76,8 +72,7 @@ const registerUser = async (req, res) => {
         }
         else{
             avatar=await uploadOnCloudinary(avatarLocalPath);
-            console.log("Succesful upload of Avatar " , avatar)
-            if(avatar==undefined){
+            if (!avatar) {
               return res.status(500).json({message:"Cloudinary error"});
             }
         }
@@ -87,13 +82,20 @@ const registerUser = async (req, res) => {
 
     // 6. Create the new user in the database
     const newUser = await User.create({
-      ...requestBody,
       name,
       email,
       password: hashedPassword,
       dob,
       address,
       phone,
+      bio: requestBody.bio,
+      education: requestBody.education,
+      social: requestBody.social,
+      skills: requestBody.skills,
+      projects: requestBody.projects,
+      experience: requestBody.experience,
+      testimonials: requestBody.testimonials,
+      resume: requestBody.resume,
       avatar,
     });
 
@@ -235,14 +237,8 @@ const updateUser = asyncHandler(async (req, res) => {
   // - user.email (usually requires a re-verification process)
   // - user.isAdmin (can only be set by an admin)
 
-  const updatedUser = await user.save();
+  await saveUserAndRespond(user, res);
 
-  // 4. Send the updated user back to the front end.
-  // We wrap it in a 'data' object to match what your
-  // useMutation's `onSuccess` callback expects.
-  res.status(200).json({
-    data: updatedUser,
-  });
 });
 
 const updateUserAvatar = asyncHandler(async (req, res) => {

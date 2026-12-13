@@ -6,7 +6,10 @@
  */
 export const saveUserAndRespond = async (user, res) => {
   const updatedUser = await user.save();
+  const userResponse = updatedUser.toObject();
+  delete userResponse.password;
+
   res.status(200).json({
-    data: updatedUser,
+    data: userResponse,
   });
 };

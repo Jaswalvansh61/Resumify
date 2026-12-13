@@ -13,3 +13,8 @@
 
 The AI readiness endpoint is `GET /ai/status`. After changing environment
 variables, restart the backend so it loads the new configuration.
+
+For deployment, the repository's `render.yaml` provisions the API service.
+Configure its MongoDB Atlas URI, frontend CORS origin, OpenAI key, and
+Cloudinary credentials as environment variables in Render. Never commit
+production secrets.
