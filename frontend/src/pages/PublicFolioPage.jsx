@@ -40,7 +40,7 @@ const fetchPublicFolio = async (slug) => {
 
 // --- Main Component ---
 const PublicFolioPage = () => {
-  // 1. Get the 'slug' from the URL (e.g., /folio/harshit-singla -> slug = "harshit-singla")
+  // Get the public slug from the URL (for example, /folio/your-name).
   const { slug } = useParams();
 
   // 2. Fetch the public data

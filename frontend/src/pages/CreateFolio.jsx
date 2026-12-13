@@ -230,7 +230,7 @@ export default function CreateFolio() {
                 id="slug"
                 value={slug}
                 onChange={(e) => setSlug(e.target.value.toLowerCase().trim())}
-                placeholder="harshit-singla"
+                placeholder="your-name"
                 className="flex-1 p-2 outline-none text-indigo-700 font-medium"
                 autoComplete="off"
               />
