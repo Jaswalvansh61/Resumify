@@ -22,9 +22,12 @@ const userSchema = new mongoose.Schema({
         level: { type: String, required: true }, // e.g. "10th", "12th", "Graduation"
         institution: { type: String, required: true },
         boardOrUniversity: { type: String },
+        awardingBody: { type: String },
         degree: { type: String }, // relevant for college
         fieldOfStudy: { type: String },
         yearOfCompletion: { type: Number },
+        startDate: { type: String },
+        endDate: { type: String },
         score: { type: String }, // percentage or CGPA
         status: {
           type: String,

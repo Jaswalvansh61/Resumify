@@ -19,7 +19,7 @@ const Header = () => {
     <header className="bg-white border-b border-gray-200">
       <nav className="container mx-auto px-6 py-4 flex justify-between items-center">
         <div className="text-2xl font-bold text-indigo-700">
-          <Link to="/">CraftFolio</Link>
+          <Link to="/">Resumify</Link>
         </div>
         <SearchBar />
 

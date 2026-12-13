@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const SearchIcon = () => (
   <svg
@@ -18,17 +19,28 @@ const SearchIcon = () => (
 );
 
 function SearchBar() {
+  const [query, setQuery] = useState("");
+  const navigate = useNavigate();
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const slug = query.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    if (slug) navigate(`/folio/${slug}`);
+  };
+
   return (
-    <div className="relative w-1/3 hidden md:block">
+    <form onSubmit={handleSubmit} className="relative w-1/3 hidden md:block">
       <span className="absolute inset-y-0 left-0 flex items-center pl-3">
         <SearchIcon />
       </span>
       <input
         type="text"
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
         placeholder="Find Portfolios..."
         className="w-full bg-gray-100 text-gray-700 border border-transparent rounded-lg py-2 pl-10 pr-4 focus:outline-none focus:ring-2 focus:ring-indigo-500"
       />
-    </div>
+    </form>
   );
 }
 

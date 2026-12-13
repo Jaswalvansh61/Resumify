@@ -5,6 +5,33 @@ import jwt from "jsonwebtoken";
 import { uploadOnCloudinary } from "../util/cloudUpload.js";
 import { saveUserAndRespond } from "../util/controllerUtils.js";
 
+const normalizeMultipartBody = (body) => {
+  const normalized = { ...body };
+
+  for (const [key, value] of Object.entries(body)) {
+    const match = key.match(/^([A-Za-z]+)\[(\d+)\]\[([A-Za-z]+)\]$/);
+    if (!match) continue;
+
+    const [, arrayName, index, fieldName] = match;
+    if (!normalized[arrayName]) normalized[arrayName] = [];
+    normalized[arrayName][Number(index)] = {
+      ...(normalized[arrayName][Number(index)] || {}),
+      [fieldName]: value,
+    };
+    delete normalized[key];
+  }
+
+  const bracketedSkills = Object.entries(body)
+    .filter(([key]) => key === "skills[]" )
+    .map(([, value]) => value);
+  if (bracketedSkills.length > 0) {
+    normalized.skills = bracketedSkills;
+    delete normalized["skills[]"];
+  }
+
+  return normalized;
+};
+
 
 const registerUser = async (req, res) => {
   console.log("REQ FILE:", req.file);
@@ -12,7 +39,8 @@ const registerUser = async (req, res) => {
 
   try {
     // 1. Extract all required fields from the request body
-    const { name, email, password, dob, address, phone } = req.body;
+    const requestBody = normalizeMultipartBody(req.body);
+    const { name, email, password, dob, address, phone } = requestBody;
     // console.log(name , email , password, dob, address, phone)
 
     // 2. Validate that all required fields are present
@@ -59,7 +87,7 @@ const registerUser = async (req, res) => {
 
     // 6. Create the new user in the database
     const newUser = await User.create({
-      ...req.body, // extra optional fields first
+      ...requestBody,
       name,
       email,
       password: hashedPassword,
@@ -197,6 +225,9 @@ const updateUser = asyncHandler(async (req, res) => {
   }
   if (req.body.social) {
     user.social = req.body.social;
+  }
+  if (req.body.testimonials) {
+    user.testimonials = req.body.testimonials;
   }
   
   // NOTE: We deliberately DO NOT update:

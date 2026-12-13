@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 
 // --- SVG Icons ---
@@ -59,14 +59,15 @@ const LogoutIcon = () => (
 
 const Avatar = ({ imageUrl, userName = "User" }) => {
   const { logout } = useAuth();
+  const navigate = useNavigate();
 
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
 
   const handleLogout = () => {
-    console.log("Logout clicked");
     logout();
     setIsOpen(false);
+    navigate("/");
   };
 
   useEffect(() => {

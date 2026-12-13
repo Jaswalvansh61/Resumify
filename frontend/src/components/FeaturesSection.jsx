@@ -81,7 +81,7 @@ const FeaturesSection = () => {
           Showcase Your Skills, Beautifully
         </h2>
         <p className="mt-4 max-w-2xl mx-auto text-lg text-gray-600">
-          CraftFolio gives you the tools to create a stunning portfolio that
+          Resumify gives you the tools to create a stunning portfolio that
           impresses recruiters and lands you the job.
         </p>
 

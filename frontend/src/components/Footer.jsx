@@ -66,7 +66,7 @@ const Footer = () => {
         {/* Bottom section with copyright */}
         <div className="flex justify-center pt-5 pb-10">
           <p className="text-sm text-gray-600">
-            © 2025 CraftFolio. All rights reserved.
+            © 2025 Resumify. All rights reserved.
           </p>
         </div>
       </div>

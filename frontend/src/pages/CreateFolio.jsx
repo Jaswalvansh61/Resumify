@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 // import { useAuth } from "../hooks/useAuth";
 import { useUser } from "../hooks/useUser"; // 1. Import useUser to get user data
@@ -45,6 +45,13 @@ export default function CreateFolio() {
   // 3. Set initial state from the user's existing folio, if it exists
   const [selected, setSelected] = useState(existingFolio?.template_id || null);
   const [slug, setSlug] = useState(existingFolio?.slug || "");
+
+  useEffect(() => {
+    if (existingFolio) {
+      setSelected(existingFolio.template_id || null);
+      setSlug(existingFolio.slug || "");
+    }
+  }, [existingFolio]);
 
   const debouncedSlug = useDebounce(slug, 500);
 

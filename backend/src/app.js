@@ -3,6 +3,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import { router as authRouter } from "./route/authRoutes.js";
 import { router as folioRouter} from "./route/folioRoutes.js";
+import { aiRouter } from "./route/aiRoutes.js";
 
 
 const app = express();
@@ -25,6 +26,7 @@ app.use(cookieParser());
 
 //routes
 app.use("/", authRouter);
+app.use("/ai", aiRouter);
 app.use("/folio", folioRouter);
 
 export { app };

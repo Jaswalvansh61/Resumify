@@ -16,7 +16,6 @@ const protect = async (req, res, next) => {
       const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
       req.user = await User.findById(decoded.id).select("-password").populate('folio_id', 'slug');
-      console.log(req.user);
       if (!req.user) {
         return res
           .status(401)

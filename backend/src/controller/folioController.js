@@ -101,7 +101,7 @@ export const getMyFolio = asyncHandler(async (req, res) => {
  */
 export const updateMyFolio = asyncHandler(async (req, res) => {
   const user_id = req.user._id;
-  const { template_id, main_color, secondry_color, accent_color, font } = req.body;
+  const { template_id, slug } = req.body;
 
   const folio = await Folio.findOne({ user_id });
 
@@ -111,6 +111,24 @@ export const updateMyFolio = asyncHandler(async (req, res) => {
   }
 
   // Update only the fields that are sent
+  if (slug) {
+    const normalizedSlug = slug.trim().toLowerCase();
+    if (!normalizedSlug) {
+      res.status(400);
+      throw new Error('Please provide a valid portfolio URL.');
+    }
+
+    const existingFolio = await Folio.findOne({
+      slug: normalizedSlug,
+      _id: { $ne: folio._id },
+    });
+    if (existingFolio) {
+      res.status(400);
+      throw new Error('That URL (slug) is already taken. Please try another.');
+    }
+    folio.slug = normalizedSlug;
+  }
+
   folio.template_id = template_id || folio.template_id;
   // Uncomment these when you add them to your model
   // folio.main_color = main_color || folio.main_color;

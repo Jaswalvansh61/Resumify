@@ -170,7 +170,7 @@ const SignIn = () => {
         <div className="min-h-screen bg-gray-50 flex flex-col justify-center items-center py-6">
           <div className="text-center">
             <Link to="/" className="text-3xl font-bold text-indigo-700">
-              CraftFolio
+              Resumify
             </Link>
             <p className="text-gray-500 mt-2">
               Welcome back! Sign in to your account.
@@ -220,15 +220,6 @@ const SignIn = () => {
                 }
               />
 
-              <div className="text-right mb-6">
-                <Link
-                  to="/forgot-password"
-                  className="text-sm font-medium text-indigo-600 hover:text-indigo-700"
-                >
-                  Forgot your password?
-                </Link>
-              </div>
-
               {/* Pass the 'isSubmitting' state to the button */}
               <FormButton type="submit" disabled={isSubmitting}>
                 {isSubmitting ? "Signing In..." : "Sign In"}
@@ -247,32 +238,6 @@ const SignIn = () => {
               </p>
             </div>
 
-            <div className="my-6 flex items-center">
-              <div className="flex-grow border-t border-gray-300"></div>
-              <span className="mx-4 text-gray-500 text-sm">
-                Or continue with
-              </span>
-              <div className="flex-grow border-t border-gray-300"></div>
-            </div>
-
-            <div className="flex space-x-4">
-              <button className="w-1/2 flex items-center justify-center py-2.5 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors">
-                <img
-                  src="https://www.vectorlogo.zone/logos/google/google-icon.svg"
-                  alt="Google"
-                  className="w-5 h-5 mr-2"
-                />
-                Google
-              </button>
-              <button className="w-1/2 flex items-center justify-center py-2.5 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors">
-                <img
-                  src="https://www.vectorlogo.zone/logos/facebook/facebook-icon.svg"
-                  alt="Facebook"
-                  className="w-5 h-5 mr-2"
-                />
-                Facebook
-              </button>
-            </div>
           </div>
         </div>
       )}

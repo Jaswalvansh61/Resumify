@@ -591,7 +591,7 @@ const Step5_FinalDetails = ({ data, handleInputChange, errors }) => (
               htmlFor="agreeTerms"
               className={`font-medium ${errors.agreeTerms ? "text-red-600" : "text-gray-700"}`}
             >
-              I agree to CraftFolio's{" "}
+              I agree to Resumify's{" "}
               <Link to="/terms" className="text-indigo-600 hover:underline">
                 Terms of Service
               </Link>{" "}
@@ -922,9 +922,6 @@ const handleSubmit = async () => {
       fd.append("avatar", finalData.avatar); 
     }
 
-    console.log("Sending FormData…");
-    console.log(finalData)
-
     // 5. Send the request (IMPORTANT: no JSON headers)
     try {
       const response = await fetch(`${import.meta.env.VITE_BE_URL}/signup`, {
@@ -963,7 +960,7 @@ const handleSubmit = async () => {
               {" "}
               {/* Changed from mb-2 to mb-8 and wrapped in div */}
               <Link to="/" className="text-3xl font-bold text-indigo-700">
-                CraftFolio
+                Resumify
               </Link>
             </div>
             <StepIndicator currentStep={step} totalSteps={totalSteps} />

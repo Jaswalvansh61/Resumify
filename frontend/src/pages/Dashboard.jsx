@@ -12,6 +12,7 @@ import ProjectsDetails from "../features/dashboard/ProjectsDetails";
 import SkillsDetails from "../features/dashboard/SkillsDetails";
 import SocialLinksDetails from "../features/dashboard/SocialLinks";
 import TestimonialsDetails from "../features/dashboard/TestimonialsDetails";
+import AiResumeAssistant from "../features/dashboard/AiResumeAssistant";
 
 const DashboardPage = () => {
   // 3. Use the new hook to get data, loading, and error states
@@ -26,6 +27,7 @@ const DashboardPage = () => {
     "Skills",
     "Social Links",
     "Testimonials",
+    "AI Resume",
   ];
   const [activeItem, setActiveItem] = useState(menuItems[0]);
 
@@ -55,6 +57,8 @@ const DashboardPage = () => {
         return <SocialLinksDetails social={user.social} />;
       case "Testimonials":
         return <TestimonialsDetails testimonials={user.testimonials} />;
+      case "AI Resume":
+        return <AiResumeAssistant />;
       default:
         return <BasicDetails user={user} />;
     }
